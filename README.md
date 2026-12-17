@@ -5,15 +5,15 @@ A simple Node.js script that generates the Sign in with Apple client secret (JWT
 ## Requirements
 
 - Node.js 18+
-- npm or pnpm (optional, the script itself has no dependencies to install)
+- npm to install the locked dependencies
 - A p8 private key created in the Apple Developer portal
 
 ## Setup
 
 ```bash
-git clone git@github.com:berktugates/apple-jwt-generator.git
+git clone https://github.com/berktugates/apple-jwt-generator.git
 cd apple-jwt-generator
-npm install
+npm ci
 ```
 
 ## Environment Variables
@@ -23,7 +23,7 @@ npm install
 | Variable | Description |
 | --- | --- |
 | `APPLE_PRIVATE_KEY` | Raw contents of the p8 key (single line with `\n` escapes). |
-| `APPLE_KEY_PATH` | (Optional) Absolute path to the p8 key file. Used when `APPLE_PRIVATE_KEY` is not set. |
+| `APPLE_KEY_PATH` | Path to the p8 key file, absolute or relative to the working directory. Used when `APPLE_PRIVATE_KEY` is not set. |
 | `APPLE_TEAM_ID` | Apple Developer Team ID (`iss` claim). |
 | `APPLE_KEY_ID` | Key ID of the p8 key (`kid` header). |
 | `APPLE_SERVICE_ID` | Sign in with Apple Service ID (`sub` claim). |
@@ -32,13 +32,19 @@ Check `.env.example` for a filled template. Your actual `.env` file will be igno
 
 ## Usage
 
-Create your `.env` file (based on `.env.example`) and then run:
+Copy the example to `.env`, then fill in your Apple identifiers and set either `APPLE_KEY_PATH` or `APPLE_PRIVATE_KEY`. A non-empty inline key takes precedence.
 
 ```bash
+cp .env.example .env
+# Fill in .env before running the command below.
 node jwt.js
 ```
 
-The generated token can be used as the client secret when communicating with Apple.
+The generated token can be used as the client secret when communicating with Apple. Treat the output as a secret: do not paste it into issue reports or commit it.
+
+## Tests
+
+Run `npm test` after installing dependencies. The tests generate a temporary key and use placeholder identifiers; they require no Apple account and make no requests to Apple.
 
 ## Security Notes
 
