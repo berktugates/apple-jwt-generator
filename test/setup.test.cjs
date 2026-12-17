@@ -77,3 +77,24 @@ for (const keyId of [undefined, '', '   ']) {
     }
   });
 }
+
+for (const name of ['APPLE_TEAM_ID', 'APPLE_SERVICE_ID']) {
+  for (const value of [undefined, '', '   ']) {
+    test('rejects a missing or blank ' + name + ' (' + JSON.stringify(value) + ')', () => {
+      const cwd = mkdtempSync(path.join(tmpdir(), 'apple-jwt-identifiers-'));
+      try {
+        const env = { ...identifiers, APPLE_KEY_PATH: './test-key.p8' };
+        if (value === undefined) delete env[name];
+        else env[name] = value;
+        writeFileSync(path.join(cwd, 'test-key.p8'), privateKey, { mode: 0o600 });
+
+        const result = spawnSync(process.execPath, [entry], { cwd, env, encoding: 'utf8' });
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, /APPLE_TEAM_ID and APPLE_SERVICE_ID variables are required/);
+        assert.doesNotMatch(result.stdout, /JWT Token:/);
+      } finally {
+        rmSync(cwd, { recursive: true, force: true });
+      }
+    });
+  }
+}
