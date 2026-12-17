@@ -27,7 +27,7 @@ const payload = {
   sub: process.env.APPLE_SERVICE_ID
 };
 
-if (!payload.iss || !payload.sub) {
+if (!payload.iss?.trim() || !payload.sub?.trim()) {
   throw new Error('The APPLE_TEAM_ID and APPLE_SERVICE_ID variables are required.');
 }
 
