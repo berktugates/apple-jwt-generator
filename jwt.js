@@ -18,10 +18,11 @@ const privateKey = (() => {
   throw new Error('Apple private key not found. Define either APPLE_PRIVATE_KEY or APPLE_KEY_PATH variables.');
 })();
 
+const issuedAt = Math.floor(Date.now() / 1000);
 const payload = {
   iss: process.env.APPLE_TEAM_ID,
-  iat: Math.floor(Date.now() / 1000),
-  exp: Math.floor(Date.now() / 1000) + (86400 * 180),
+  iat: issuedAt,
+  exp: issuedAt + (86400 * 180),
   aud: 'https://appleid.apple.com',
   sub: process.env.APPLE_SERVICE_ID
 };
@@ -30,9 +31,14 @@ if (!payload.iss || !payload.sub) {
   throw new Error('The APPLE_TEAM_ID and APPLE_SERVICE_ID variables are required.');
 }
 
+const keyId = process.env.APPLE_KEY_ID?.trim();
+if (!keyId) {
+  throw new Error('APPLE_KEY_ID is required. Use the Key ID for your Sign in with Apple private key.');
+}
+
 const token = jwt.sign(payload, privateKey, {
   algorithm: 'ES256',
-  header: { kid: process.env.APPLE_KEY_ID }
+  header: { kid: keyId }
 });
 
 console.log('JWT Token:');

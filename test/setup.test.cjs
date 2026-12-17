@@ -58,3 +58,22 @@ test('fails with clear setup guidance when no key is configured', () => {
     rmSync(cwd, { recursive: true, force: true });
   }
 });
+
+for (const keyId of [undefined, '', '   ']) {
+  test(`rejects a missing or blank Apple key ID (${JSON.stringify(keyId)})`, () => {
+    const cwd = mkdtempSync(path.join(tmpdir(), 'apple-jwt-setup-'));
+    try {
+      const env = { ...identifiers, APPLE_KEY_PATH: './test-key.p8' };
+      if (keyId === undefined) delete env.APPLE_KEY_ID;
+      else env.APPLE_KEY_ID = keyId;
+      writeFileSync(path.join(cwd, 'test-key.p8'), privateKey, { mode: 0o600 });
+
+      const result = spawnSync(process.execPath, [entry], { cwd, env, encoding: 'utf8' });
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, /APPLE_KEY_ID is required/);
+      assert.doesNotMatch(result.stdout, /JWT Token:/);
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
+  });
+}
