@@ -6,6 +6,7 @@ A simple Node.js script that generates the Sign in with Apple client secret (JWT
 
 - Node.js 18+
 - npm to install the locked dependencies
+- Git (optional if you use the source ZIP)
 - A p8 private key created in the Apple Developer portal
 
 ## Setup
@@ -15,6 +16,8 @@ git clone https://github.com/berktugates/apple-jwt-generator.git
 cd apple-jwt-generator
 npm ci
 ```
+
+If Git is not installed, [download the source ZIP](https://codeload.github.com/berktugates/apple-jwt-generator/zip/refs/heads/main), extract it, and open a terminal in the `apple-jwt-generator-main` folder containing `package-lock.json`. Then run `npm ci` from that folder.
 
 ## Environment Variables
 
