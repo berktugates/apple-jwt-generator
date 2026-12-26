@@ -4,7 +4,7 @@ A simple Node.js script that generates the Sign in with Apple client secret (JWT
 
 ## Requirements
 
-- Node.js 18+
+- Node.js 18 or later. Use a supported LTS release for regular use; CI tests Node.js 22, 24, and 26.
 - npm to install the locked dependencies
 - Git (optional if you use the source ZIP)
 - A p8 private key created in the Apple Developer portal
